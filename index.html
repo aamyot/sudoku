@@ -302,6 +302,42 @@
     cursor: pointer;
   }
 
+  /* ---------- Cat-shaped buttons (Cats theme only) ---------- */
+  body[data-theme="cats"] .numpad button,
+  body[data-theme="cats"] .actions button,
+  body[data-theme="cats"] .newgame,
+  body[data-theme="cats"] .difficulty button {
+    overflow: visible;
+    border-radius: 46% 46% 40% 40% / 34% 34% 58% 58%;
+  }
+  /* ears */
+  body[data-theme="cats"] .numpad button::before,
+  body[data-theme="cats"] .numpad button::after,
+  body[data-theme="cats"] .actions button::before,
+  body[data-theme="cats"] .actions button::after,
+  body[data-theme="cats"] .newgame::before,
+  body[data-theme="cats"] .newgame::after {
+    content: "";
+    position: absolute;
+    top: -8px;
+    width: 0; height: 0;
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-bottom: 13px solid var(--accent);
+    z-index: 2;
+  }
+  body[data-theme="cats"] .numpad button::before,
+  body[data-theme="cats"] .actions button::before,
+  body[data-theme="cats"] .newgame::before { left: 9px; transform: rotate(-20deg); }
+  body[data-theme="cats"] .numpad button::after,
+  body[data-theme="cats"] .actions button::after,
+  body[data-theme="cats"] .newgame::after { right: 9px; transform: rotate(20deg); }
+  /* the New Game button is filled with --accent, so give its ears an outline to stand out */
+  body[data-theme="cats"] .newgame::before,
+  body[data-theme="cats"] .newgame::after {
+    border-bottom-color: #fff;
+  }
+
   /* Win overlay */
   .overlay {
     position: fixed; inset: 0;
